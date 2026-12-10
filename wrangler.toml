@@ -1,0 +1,12 @@
+name = "pinkbear-spin-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Μόνο το origin του GitHub Pages (χωρίς /path και χωρίς / στο τέλος)
+ALLOWED_ORIGIN = "https://kalymniosalex2007-oss.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pinkbear-spin"
+database_id = "ΒΑΛΕ-ΕΔΩ-ΤΟ-DATABASE-ID"

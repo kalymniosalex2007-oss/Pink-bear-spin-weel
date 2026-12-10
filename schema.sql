@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS cards(
+ code TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'new' CHECK(status IN('new','spun','void')),
+ prize_idx INTEGER, prize_label TEXT, win INTEGER, created_at INTEGER NOT NULL, spun_at INTEGER, claimed_at INTEGER);
+CREATE INDEX IF NOT EXISTS idx_cards_spun ON cards(spun_at);
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, action TEXT NOT NULL, target TEXT, detail TEXT, ip TEXT);
+CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY AUTOINCREMENT, ip TEXT NOT NULL, kind TEXT NOT NULL, ts INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_attempts ON attempts(ip, kind, ts);
